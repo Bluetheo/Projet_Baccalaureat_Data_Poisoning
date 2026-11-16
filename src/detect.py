@@ -11,6 +11,7 @@ from src.poison import COLONNES_NOMBRES
 
 
 
+
 def zscore_score(X):
     """Score = plus grand écart (en écarts-types) sur les colonnes numériques."""
     nums = X[COLONNES_NOMBRES].astype(float)
@@ -23,6 +24,7 @@ def isolation_forest_score(X_prep, random_state=42):
     model = IsolationForest(n_estimators=200, random_state=random_state)
     model.fit(X_prep)
     return -model.score_samples(X_prep)
+
 
 
 
@@ -47,8 +49,28 @@ def cleanlab_score(pred_probs, y):
     return 1 - quality
 
 
-def detection_metrics(is_poisoned, scores, flag_rate=0.10):
 
+
+def keep_mask(scores, removal_rate=0.10):
+    """Masque booléen : True = ligne gardée, False = ligne retirée.
+    On retire les removal_rate (10 %) de lignes les plus suspectes."""
+    scores = np.asarray(scores)
+    k = int(len(scores) * removal_rate)
+    keep = np.ones(len(scores), dtype=bool)
+    keep[np.argsort(scores)[::-1][:k]] = False
+    return keep
+
+
+
+
+def detection_metrics(is_poisoned, scores, flag_rate=0.10):
+    """Compare les scores à la vérité is_poisoned.
+
+    pr_auc : qualité du classement, sans choisir de seuil.
+    pr_auc_random : valeur d'un détecteur au hasard (= part de lignes poisonnées).
+    precision / recall / f1 : en marquant les flag_rate (10 %) de lignes les
+    plus suspectes. Ce 10 % est arbitraire, le vrai seuil viendra en semaine 7.
+    """
     is_poisoned = np.asarray(is_poisoned, dtype=bool)
     k = int(len(scores) * flag_rate)
     flagged = np.zeros(len(scores), dtype=bool)
