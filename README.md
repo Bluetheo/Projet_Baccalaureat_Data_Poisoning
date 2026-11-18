@@ -111,7 +111,10 @@ python -m experiments.error_analysis
 python -m tests.test_poison
 ```
 
-Affiche le nombre de lignes avant et après poisoning et le nombre de lignes empoisonnées pour chaque type.
+Lance 13 tests avec `assert` : forme et proportions des données, split 70/15/15 sans chevauchement, et le comportement de chaque poison (P1, P2, P3, P3_cat, P4). 
+Affiche `OK` ou `ECHEC` pour chaque test et `13/13 tests reussis` si tout passe.
+
+
 
 ## Architecture du projet
 
