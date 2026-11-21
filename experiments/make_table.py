@@ -4,7 +4,8 @@ from pathlib import Path
 df = pd.read_csv("results/csv/mitigation_all.csv")
 
 NOMS_POISON = {"P1": "Label flip aléatoire", "P2": "Label flip ciblé",
-               "P3": "Feature", "P4": "Injection"}
+               "P3": "Feature (numérique)", "P3_cat": "Feature (catégorielle)",
+               "P4": "Injection"}
 NOMS_MODELE = {"logistic_regression": "LR", "random_forest": "RF"}
 DETECTEURS = ["cleanlab", "zscore"]
 
@@ -32,7 +33,7 @@ for model in ["random_forest", "logistic_regression"]:
     lignes.append(ligne)
 
 # --- Lignes empoisonnées ---
-for poison_type in ["P1", "P2", "P3", "P4"]:
+for poison_type in ["P1", "P2", "P3", "P3_cat", "P4"]:
     taux = sorted(df[df["poison_type"] == poison_type]["poison_rate"].unique())
     for rate in taux:
         for model in ["random_forest", "logistic_regression"]:

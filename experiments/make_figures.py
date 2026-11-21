@@ -1,6 +1,6 @@
 import numpy as np
 import pandas as pd
-from sklearn.metrics import average_precision_score, precision_recall_curve
+from sklearn.metrics import average_precision_score, precision_recall_curve, roc_auc_score
 
 from src.data import loading_bank_data
 from src.split import split_data
@@ -18,7 +18,7 @@ from src.utils import (
 FIG = "results/figures"
 RATE = 0.10                 # taux de poison utilisé pour les figures de détection
 SEEDS = [0, 1, 2]
-TYPES = ["P1", "P2", "P3", "P4"]
+TYPES = ["P1", "P2", "P3", "P3_cat", "P4"]
 
 # ---------- Figures construites à partir des CSV (rapides) ----------
 plot_architecture(f"{FIG}/fig1_architecture.png")
@@ -63,6 +63,7 @@ for poison_type in TYPES:
         for det, s in scores.items():
             rows.append({"poison_type": poison_type, "detector": det, "seed": seed,
                          "pr_auc": average_precision_score(is_poisoned, s),
+                         "roc_auc": roc_auc_score(is_poisoned, s),
                          "pr_auc_random": is_poisoned.mean()})
 
         if seed == SEEDS[0]:   # courbes et distributions : une seule seed pour rester lisible

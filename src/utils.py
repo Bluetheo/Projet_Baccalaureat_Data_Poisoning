@@ -150,7 +150,7 @@ def plot_score_distributions(dists, save_path):
 def plot_mitigation(mit_df, save_path, model):
     """Figure 5 : Clean vs Poisoned vs Cleaned (+ contrôle : nettoyage sur données propres)."""
     sub = mit_df[mit_df["model"] == model]
-    types = ["P1", "P2", "P3", "P4"]
+    types = [t for t in ["P1", "P2", "P3", "P3_cat", "P4"] if t in set(sub["poison_type"])]
     metrics = [("f1", "F1"), ("roc_auc", "ROC-AUC")]
     scenarios = ["poisoned", "cleaned_cleanlab", "cleaned_zscore"]
     fig, axes = plt.subplots(len(metrics), len(types), figsize=(4 * len(types), 3.6 * len(metrics)))

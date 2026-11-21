@@ -17,7 +17,7 @@ X_test = fill_missing(X_test)
 SEEDS = [0, 1, 2]
 RATE = 0.10        # taux de poison analysé
 REMOVAL = 0.10     # part de lignes retirées (comme dans la mitigation)
-TYPES = ["P1", "P2", "P3", "P4"]
+TYPES = ["P1", "P2", "P3", "P3_cat", "P4"]
 
 # =====================================================================
 # Partie 1 : quelles lignes le détecteur retire-t-il, et lesquelles lui échappent ?
