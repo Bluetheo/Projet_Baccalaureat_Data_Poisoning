@@ -15,7 +15,7 @@ Un attaquant qui modifie une faible part des données d'entraînement peut dégr
 2. Retirer les lignes suspectes restaure-t-il la performance ?
 3. À partir de quel taux chaque attaque affecte-t-elle le modèle, lesquelles sont les plus difficiles à détecter, et quand le nettoyage récupère-t-il vraiment la performance ?
 
-![Figure 1 : architecture expérimentale](/results/figures/fig1_architecture.png)
+![Figure 1 : architecture expérimentale](results/figures/fig1_architecture.png)
 
 ## 2. Données et protocole
 
@@ -79,9 +79,10 @@ F1 sur le test propre, moyenne de 3 graines (référence : LR 0,453, RF 0,485).
 | P4 | LR | 0,450 | 0,445 | 0,443 | non testé |
 | P4 | RF | 0,489 | 0,481 | 0,477 | non testé |
 
-![Figure 2 : F1 selon le type et le taux de poison](/results/figures/fig2_performance_f1.png)
+![Figure 2 : F1 selon le type et le taux de poison](results/figures/fig2_performance_f1.png)
 
 P2 est le seul poison qui fait s'effondrer le F1 au seuil de décision de 0,5. P3\_cat est la seule attaque sur les variables avec un effet net et régulier (−0,043 pour la LR à 20 %). P3 et P4 restent proches de la référence : le bruit choisi est probablement trop faible pour être une attaque sérieuse. La RF résiste mieux que la LR.
+Pour P2 à 10 %, le ROC-AUC baisse peu (0,903 → 0,881 pour la LR, 0,923 → 0,874 pour la RF) : le modèle classe encore plutôt bien, mais ne prédit plus « oui » au seuil de 0,5.
 
 ### 5.2 Détection
 
@@ -95,13 +96,13 @@ ROC-AUC (et lift) à 10 % de poison, moyenne de 3 graines. Hasard = 0,50 (lift 1
 | P3\_cat | 0,503 (1,0×) | **0,865 (4,8×)** | 0,557 (1,2×) | 0,563 (1,3×) |
 | P4 | **0,745 (1,9×)** | 0,650 (1,5×) | 0,499 (1,1×) | 0,502 (1,1×) |
 
-![Figure 3 : comparaison des détecteurs](/results/figures/fig3_detector_comparison.png)
+![Figure 3 : comparaison des détecteurs](results/figures/fig3_detector_comparison.png)
 
-![Figure 4 : courbes précision-rappel](/results/figures/fig4_pr_curves.png)
+![Figure 4 : courbes précision-rappel](results/figures/fig4_pr_curves.png)
 
 Chaque détecteur ne voit qu'une famille d'attaques. La cohérence est meilleure que Cleanlab sur P1, Cleanlab l'emporte sur P2, le z-score voit P3 et P4, et Isolation Forest est le seul à voir P3\_cat. P3 et P4 sont les plus difficiles à détecter (le meilleur détecteur ne fait que 1,9 fois mieux que le hasard).
 
-**Score combiné :** il ne dépasse le meilleur détecteur isolé sur aucune attaque (figure 3). Il reste au-dessus du hasard partout, mais il est en dessous du détecteur adapté, par exemple 0,27 contre 0,81 pour la cohérence sur P1. Il n'apporte donc pas de gain dans nos expériences.
+**Score combiné :** il ne dépasse le meilleur détecteur isolé sur aucune attaque (figure 3). Il reste au-dessus du hasard partout, mais il est en dessous du détecteur adapté : sur P1, son ROC-AUC est de 0,82 contre 0,97 pour la cohérence. Il n'apporte donc pas de gain dans nos expériences.
 
 ### 5.3 Nettoyage et récupération
 
@@ -117,9 +118,9 @@ F1 après nettoyage Cleanlab, à comparer au **contrôle** (LR 0,557, RF 0,555).
 | P3\_cat | 20 % | 0,457 / 0,410 | 0,551 / 0,549 | 0,267 / 0,134 |
 | P4 | 10 % | 0,477 / 0,443 | 0,554 / 0,555 | 0,120 / 0,133 |
 
-![Figure 5 : nettoyage, forêt aléatoire](/results/figures/fig5_mitigation_random_forest.png)
+![Figure 5 : nettoyage, forêt aléatoire](results/figures/fig5_mitigation_random_forest.png)
 
-![Figure 5 : nettoyage, régression logistique](/results/figures/fig5_mitigation_logistic_regression.png)
+![Figure 5 : nettoyage, régression logistique](results/figures/fig5_mitigation_logistic_regression.png)
 
 Seul P2 est réellement récupéré : environ 100 % du F1 de contrôle à 1 %, 89 % (RF) et 93 % (LR) à 5 %, mais seulement 48 % et 74 % à 10 %. Le z-score ne restaure rien sur P2 et modifie même le F1 sur données propres : il ne doit jamais servir seul de nettoyeur.
 
