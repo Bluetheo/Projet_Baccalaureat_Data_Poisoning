@@ -146,7 +146,7 @@ Avant nettoyage, les modèles prédisent « oui » deux fois moins souvent que l
 Pour détecter les lignes contaminées, aucune méthode ne marche sur tout. La cohérence des labels est la meilleure sur P1 (ROC-AUC 0,968), Cleanlab sur P2 (0,871), Isolation Forest sur P3_cat (0,865), et le z-score sur P3 (0,757) et P4 (0,745). Chaque détecteur est proche du hasard sur les attaques qu'il ne voit pas.
 
 
-**Question 2 :** Retirer les lignes suspectes ne restaure la performance que si le détecteur est adapté à l'attaque et si le taux reste modéré.
+**Question 2 :** Retirer les lignes suspectes ne restaure la performance que si le détecteur est adapté à l'attaque et si le taux reste modéré. Seul P2 est récupéré : environ 100 % du F1 de contrôle à 1 %, 93 % (LR) et 89 % (RF) à 5 %, mais seulement 74 % et 48 % à 10 %. Pour P1, P3, P3_cat et P4, le F1 monte aussi, mais autant sur données propres : c'est l'effet de seuil, pas une récupération.
 
 **Question 3 :** Taux à partir duquel le F1 baisse de plus de 0,02 par rapport à la référence propre :
  
@@ -174,3 +174,9 @@ Pour que le nettoyage récupère vraiment la performance, il faut (a) une attaqu
 ## 8. Conclusion
 
 Le data poisoning n'est pas une menace uniforme. Sur Bank Marketing, un retournement ciblé d'étiquettes fait s'effondrer le F1 dès quelques pour cent de lignes, alors que du bruit numérique, l'injection ou une corruption de modalités font des dégâts faibles à modérés. Les défenses doivent être adaptées à l'attaque, et la récupération par nettoyage doit être jugée par rapport à un contrôle sur données propres. Avec ce contrôle, seul le retournement ciblé à faible taux (1 à 5 %) est largement récupéré, grâce à Cleanlab.
+
+## 9. Utilisation d'outils d'IA
+
+J'ai utilisé l'assistant d'IA Claude comme aide pendant le projet : explication de mon code et de concepts (ROC-AUC, effet de seuil), relecture du README et du rapport, premier jet du rapport et de la présentation que j'ai ensuite modifiés et vérifiés,  écriture des tests automatiques (`tests/test_poison.py`), et écriture du code pour les tableaux et les images.
+
+J'ai lancé moi-même toutes les expériences. Les chiffres du rapport viennent des fichiers de `results/csv/`, que j'ai comparés aux tableaux. 

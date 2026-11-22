@@ -154,3 +154,9 @@ Projet_Baccalaureat_Data_Poisoning/
 ├── .gitignore
 └── README.md
 ```
+
+
+## Utilisation d'outils d'IA
+
+Voir la section 9 du rapport (`Rapport.md`).
+
